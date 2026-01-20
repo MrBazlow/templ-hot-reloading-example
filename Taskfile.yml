@@ -1,0 +1,35 @@
+# https://taskfile.dev
+
+version: "3"
+
+tasks:
+  dotenv:
+    - .env
+    - .env.dist
+  vite:
+    desc: Run frontend tooling in dev mode
+    summary: Starts the Vite development server
+    dir: internal/web
+    cmd: node --run dev
+  templ:
+    desc: codegen templ files to Go
+    summary: Runs templ CLI in watch mode to generate Go code from templates files
+    cmd: go tool templ generate --watch
+  air:
+    desc: Run backend server in dev mode
+    summary: Starts the Go backend server with hot reloading using Air
+    cmd: go tool air
+  dev:
+    desc: Run the full development environment
+    summary: Starts the frontend and backend servers with hot reloading
+    deps:
+      - task: vite
+      - task: templ
+      - task: air
+  build-web:
+    dir: internal/web
+    cmd: node --run build
+  build:
+    deps:
+      - task: build-web
+    cmd: go build ldflags="-w -s" -o ./bin/main.exe ./cmd/main.go

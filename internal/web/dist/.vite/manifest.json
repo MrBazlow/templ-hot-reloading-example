@@ -1,0 +1,17 @@
+{
+  "src/components/button.js": {
+    "file": "assets/components\\button-CRyYcSSL.js",
+    "name": "components\\button",
+    "src": "src/components/button.js",
+    "isEntry": true
+  },
+  "src/main.ts": {
+    "file": "assets/main-TUlCD8OG.js",
+    "name": "main",
+    "src": "src/main.ts",
+    "isEntry": true,
+    "imports": [
+      "src/components/button.js"
+    ]
+  }
+}

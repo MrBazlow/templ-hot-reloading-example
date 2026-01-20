@@ -1,0 +1,22 @@
+package pages
+
+import "github.com/MrBazlow/templ-hot-reloading-example/internal/web"
+
+templ Page(resolver *web.ViteResolver) {
+	<!DOCTYPE html>
+	<html lang="en">
+		<head>
+			<meta charset="UTF-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+			<title>Home Page</title>
+			if resolver.Dev {
+				<script type="module" src="http://localhost:5173/@vite/client"></script>
+			}
+		</head>
+		<body>
+			<h1>Basic Page</h1>
+			<p>Basic Home Page</p>
+			<script type="module" src={ resolver.GetPath("src/main.ts") }></script>
+		</body>
+	</html>
+}
